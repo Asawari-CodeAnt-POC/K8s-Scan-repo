@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: insecure-pod
+  labels:
+    app: demo
+spec:
+  hostNetwork: true   # ❌ Dangerous: exposes pod to host network
+  containers:
+    - name: nginx
+      image: nginx:latest
+      securityContext:
+        privileged: true   # ❌ Full access to host
+      ports:
+        - containerPort: 80
